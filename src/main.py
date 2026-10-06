@@ -21,6 +21,7 @@ clawmove_right = Motor(Ports.PORT2, GearSetting.RATIO_36_1, False)
 clawmove = MotorGroup(clawmove_left, clawmove_right)
 
 clawclamp = Motor(Ports.PORT10, GearSetting.RATIO_36_1, True)
+inertial = Inertial(Ports.PORT5)
 
 def claw_open():
     clawclamp.spin(REVERSE,75,PERCENT)
@@ -32,10 +33,10 @@ def claw_close():
     wait(500,MSEC)
     clawclamp.stop(HOLD)
 
-def PID():
-    
-
-
+def PID(Motor,DEGREES):
+    motor = 0
+    target_turn = 0
+    target_distance = 0
 
 def autonomous():
     # Set hold settings and base speeds
@@ -53,15 +54,12 @@ def autonomous():
 
 
     # Move forward/turn
-    left_side.spin_for(REVERSE, 360, DEGREES, 20, PERCENT, wait=False) 
-    right_side.spin_for(REVERSE, 360, DEGREES, 20, PERCENT, wait=True) 
+    drivetrain.spin_for(REVERSE, 360, DEGREES, 20, PERCENT) 
 
     left_side.spin_for(REVERSE, 200, DEGREES, 20, PERCENT, wait=False) 
     right_side.spin_for(FORWARD, 200, DEGREES, 20, PERCENT, wait=True) 
 
-    left_side.spin_for(REVERSE, 350, DEGREES, 20, PERCENT, wait=False) 
-    right_side.spin_for(REVERSE, 350, DEGREES, 20, PERCENT, wait=True) 
-
+    drivetrain.spin_for(REVERSE, 350, DEGREES, 20, PERCENT)
 
     clawmove.spin_for(REVERSE,25,DEGREES,20,PERCENT, wait=True)
     claw_open()
@@ -86,7 +84,7 @@ def driver_control():
         right_speed = controller.axis2.position()
 
         if controller.buttonL1.pressing():
-            modifier = 0.25
+            modifier = 0.40
         else:
             modifier = 1
         #============================================================================================
