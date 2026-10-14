@@ -84,7 +84,7 @@ def driver_control():
         right_speed = controller.axis2.position()
 
         if controller.buttonL1.pressing():
-            modifier = 0.40
+            modifier = 0.3
         else:
             modifier = 1
         #============================================================================================
@@ -111,8 +111,8 @@ def driver_control():
             if not right_released:
                 right_released = True
                 right_velocity = right_side.velocity(RPM)
-            right_velocity = right_velocity * .76
-            if abs(right_velocity) > 3:
+            right_velocity = right_velocity * .8
+            if abs(right_velocity) > 4:
                 right_side.spin(FORWARD, right_velocity, RPM)
             else:
                 right_side.stop()
